@@ -665,6 +665,30 @@ def test_the_stream_wakes_the_check_for_music_only(admin_client: TestClient, fak
     assert ("GET", "/api/v1/events/stream", None) in fake_nexcrate.calls
 
 
+def test_after_a_settings_change_the_idle_stream_still_waits(
+    admin_client: TestClient, fake_lidarr: FakeLidarr, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    reads: list[int] = []
+
+    def counted(db: Any) -> Any:
+        reads.append(1)
+        return load_settings(db)
+
+    monkeypatch.setattr(nexcrate_events, "load_settings", counted)
+
+    async def idle() -> None:
+        stop = asyncio.Event()
+        task = asyncio.create_task(nexcrate_events.run(stop, lambda library: None))
+        await asyncio.sleep(0.05)
+        nexcrate_events.restart()
+        await asyncio.sleep(0.3)
+        stop.set()
+        await asyncio.wait_for(task, 1)
+
+    asyncio.run(idle())
+    assert len(reads) <= 2
+
+
 # ---- Umschalten ---------------------------------------------------------------------------------
 
 

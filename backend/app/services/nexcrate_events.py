@@ -98,6 +98,7 @@ async def run(stop: asyncio.Event, wake: Callable[[bool], None]) -> None:
             client = nexcrate.client_for(load_settings(db))
         if client is None:
             _status.update(connected=False, error=None)
+            _restart.clear()
             await _pause(stop, IDLE_CHECK)
             continue
         _restart.clear()
