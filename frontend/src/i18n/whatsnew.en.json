@@ -317,6 +317,18 @@
       ],
       "smallTitle": "Also",
       "small": []
+    },
+    "1.8.2": {
+      "lead": "nexbeat no longer keeps a whole processor core busy after a mode change.",
+      "sections": [
+        {
+          "title": "Mode change without nexcrate",
+          "body": "If you run nexbeat with Lidarr and changed the mode once, for example to NEX and back, one processor core stayed fully busy until the next restart. nexbeat kept working normally, and the log showed nothing. Now nexbeat waits 30 seconds again before it looks for nexcrate once more. Thanks to Jake Francis for finding and fixing it.",
+          "where": "Background"
+        }
+      ],
+      "smallTitle": "Also",
+      "small": []
     }
   }
 }

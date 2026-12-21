@@ -317,6 +317,18 @@
       ],
       "smallTitle": "Außerdem",
       "small": []
+    },
+    "1.8.2": {
+      "lead": "nexbeat braucht nach einem Wechsel des Modus keinen ganzen Prozessorkern mehr.",
+      "sections": [
+        {
+          "title": "Moduswechsel ohne nexcrate",
+          "body": "Wer nexbeat mit Lidarr betreibt und den Modus einmal wechselte, etwa auf NEX und zurück, hatte bis zum nächsten Neustart einen Prozessorkern voll ausgelastet. nexbeat lief dabei normal weiter, und das Log zeigte nichts. Jetzt wartet nexbeat wieder 30 Sekunden, bevor es erneut nach nexcrate sieht. Danke an Jake Francis für Fund und Behebung.",
+          "where": "Hintergrund"
+        }
+      ],
+      "smallTitle": "Außerdem",
+      "small": []
     }
   }
 }
